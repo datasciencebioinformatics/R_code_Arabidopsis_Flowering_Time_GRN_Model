@@ -1,4 +1,4 @@
-# R code for the Model Simulation of the Arabidopsis Flowering Time Gene Regulatory Network
+# Random Forest for the Model Simulation of the Arabidopsis Flowering Time Gene Regulatory Network
 Source paper:
 _A Quantitative and Dynamic Model of the Arabidopsis Flowering Time Gene Regulatory Network_
 _Felipe Leal Valentim,Simon van Mourik,David Posé,Min C. Kim,Markus Schmid,Roeland C. H. J. van Ham,Marco Busscher,Gabino F. Sanchez-Perez,Jaap Molenaar,Gerco C. Angenent,Richard G. H. Immink,Aalt D. J. van Dijk _
@@ -22,8 +22,8 @@ source(paste(project_folder,"/code/pre_configuration/Version_Control.R",sep=""))
 source(paste(project_folder,"/code/Load_Flowering_Time_Data.R",sep=""))
 ![description](images/Flowering_Time_Data.png)
 
-## 2- Load Ordinary differential equations (ODE)
-source(paste(project_folder,"/code/Load_Ordinary_Differential_Equations.R",sep=""))
+## 2- Random Forest for the Flowering Time GRN
+source(paste(project_folder,"/code/Random_Forest_for_Flowering_Time_GRN.R",sep=""))
 
 
 ## 3- Fit ODE Flwoering Time model
