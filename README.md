@@ -41,7 +41,7 @@ source(paste(project_folder,"/code/Model_Simulations_Random_Forest.R",sep=""))
 
 ![description](images/Flowering_Time_Simulation_Results.png)
 
-In spite there are nno replicate, the results induce us to want to see a repressive relationship betweem FT and AP1.
+In spite the factor there are no replicates, the results induce us to want to see a repressive relationship betweem FT and AP1.
 
 
 
