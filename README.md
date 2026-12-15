@@ -22,8 +22,8 @@ source(paste(project_folder,"/code/pre_configuration/Version_Control.R",sep=""))
 source(paste(project_folder,"/code/Load_Flowering_Time_Data.R",sep=""))
 ![description](images/Flowering_Time_Data.png)
 
-## 2- Random Forest for the Flowering Time GRN
-source(paste(project_folder,"/code/Random_Forest_for_Flowering_Time_GRN.R",sep=""))
+## 2- Surrogate Modelling with Random Forest
+source(paste(project_folder,"/code/Surrogate_Modelling_with_Random_Forest.R",sep=""))
 
 
 ## 3- Fit ODE Flwoering Time model
