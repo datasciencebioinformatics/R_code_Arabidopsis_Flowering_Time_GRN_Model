@@ -1,0 +1,18 @@
+############################################################################################################
+#### 1) Set if on "windows" or "linux"
+operation_system<-"windows"
+
+# If on windows 
+if (operation_system=="windows" )
+{
+  #### b) Or in Windows
+  project_folder="C:/Users/felipe/OneDrive/Documentos/GitHub/R_code_Arabidopsis_Flowering_Time_GRN_Model/"
+} else # if on linux
+{
+  #### a) If in Linux 
+  project_folder="/home/felipe/Documents/R_code_Arabidopsis_Flowering_Time_GRN_Model/"
+}
+############################################################################################################
+#### 2) Set up outputfolder
+output_dir=project_folder
+############################################################################################################
