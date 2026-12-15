@@ -21,6 +21,9 @@ source(paste(project_folder,"/code/pre_configuration/Version_Control.R",sep=""))
 ## 1- Load Flowering Time data
 source(paste(project_folder,"/code/Load_Flowering_Time_Data.R",sep=""))
 
+![description](images/Flowering_Time_Data.png)
+
+
 ## 2- Load Ordinary differential equation (ODE)
 ## 3- Fit ODE Flwoering Time model
 
