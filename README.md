@@ -6,7 +6,8 @@ _Published: February 26, 2015_
 _https://doi.org/10.1371/journal.pone.0116973_
 
 There must be noted that theres is no replicate in the data, instead only the mean. Furthermore, tt makes no sense today to use only ordinary differential equations as it was done in the source paper in 2015. Threfore, I also to surrogate the expression of the genes in function of AP1, while setting AP1 as the target model. This enable me to simulate what happens to AP1 when the expression of any of the other genes (AGL24, SOC1, LFY, SVP, FLC, FT,FD) change. 
-![description](images/Flowring Time Simulations.png)
+
+![description](images/Flowring_Time_Simulations.png)
 
 ###########################################################################################
 ## 0- Pre-Processing
