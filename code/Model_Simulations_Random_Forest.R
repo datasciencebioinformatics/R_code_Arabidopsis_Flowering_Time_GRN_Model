@@ -11,6 +11,13 @@
 # FD ~ AP1 
 
 
+t <- seq(0, 12, by = 1)
+y0 <- max(xkData["AP1",])
+k <- 0.3
+
+y <- y0 * exp(-k * t)
+
+
 # Start a data.frame with the name of the variable, the time, the value of AP1, the value of the variable, and the precitions for the variable
 df_results<-data.frame(var=c(), time=c(), expr=c(),type=c())
 
@@ -22,13 +29,13 @@ for (variable in c("AGL24", "SOC1", "LFY", "SVP", "FLC", "FT", "FD"))
     model_variable_versus_n<-trainned_rf_models[[variable]]  
 
     # Predict the value of each variable from AP1
-    rf_variable_versus_prediction_up    <-predict(model_variable_versus_n , data.frame(AP1=xkData["AP1",]+10))
+    rf_variable_versus_prediction_up    <-predict(model_variable_versus_n , data.frame(AP1=y))
 
     # Add results to table
-    df_results<-rbind(df_results, data.frame(var=variable,time=1:length(rf_variable_versus_prediction),expr=rf_variable_versus_prediction_up, type="up-regulated"))      
+    df_results<-rbind(df_results, data.frame(var=variable,time=1:length(rf_variable_versus_prediction),expr=rf_variable_versus_prediction_up, type="down-regulated"))      
 }
 # Add AP
-df_results<-rbind(df_results,data.frame(var="AP1", time=1:13, expr=xkData["AP1",]+10, type="up-regulated"))
+df_results<-rbind(df_results,data.frame(var="AP1", time=1:13, expr=y, type="down-regulated"))
 
 # Melt data
 melt_data<-cbind(melt(xkData),type="data")
