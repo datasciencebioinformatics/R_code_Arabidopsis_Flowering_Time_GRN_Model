@@ -5,17 +5,29 @@ _Felipe Leal Valentim,Simon van Mourik,David Posé,Min C. Kim,Markus Schmid,Roel
 _Published: February 26, 2015_
 _https://doi.org/10.1371/journal.pone.0116973_
 ###########################################################################################
-## 0- Load R packages
-source(paste(project_folder,"/code/Load_R_packages.R",sep=""))
+## 0- Pre-Processing
+#### 0.1) Folder configuration
+source("C:/Users/felipe/Documentos/GitHub/R_code_Arabidopsis_Flowering_Time_GRN_Model/config/Project_Configuration.txt")
 
+#### 0.2) Load R packages
+source(paste(project_folder,"/code/pre_configuration/Load_All_R_Packages.R",sep=""))
 
+#### 0.3) Set fixed random seed 
+set.seed(06042026)
 
+#### 0.4) Set output folder according to version
+source(paste(project_folder,"/code/pre_configuration/Version_Control.R",sep=""))
+###########################################################################################
 ## 1- Load Flowering Time data
 ## 2- Load Ordinary differential equation (ODE)
 ## 3- Fit ODE Flwoering Time model
-## 4- Make preditions for FT 
-## 5- Make preditions for LFY 
-## 6- Make preditions for SPC1
+
+
+###########################################################################################
+## Predictions
+### 4- Make preditions for FT 
+### 5- Make preditions for LFY 
+### 6- Make preditions for SPC1
 
 
 
