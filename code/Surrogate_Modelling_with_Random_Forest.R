@@ -14,13 +14,6 @@
 # List to store the models
 trainned_rf_models    <-list()
 
-# simulate each variable in function of n
-# Start df with the results
-df_predicted_results    <-data.frame(Time=c(),Value=c(),variable=c())
-
-# Store results to comput corerelation
-df_results_n<-data.frame(Variable=c(),Observed=c(),Predicted=c(),Method=c())
-
 # Df to save prediction accuracy
 df_predictions<-data.frame(variable=c(),RMSE=c(),Rsquared=c(),MAE=c(),correlation=c())
 
@@ -34,19 +27,7 @@ for (variable in c("AGL24", "SOC1", "LFY", "SVP", "FLC", "FT", "FD"))
     model_variable_versus_n       <- train(Formula_variable_versus_n, data = t(xkData), method = "rf" )               # rf
 
     # Store the trained model
-    trainned_rf_models[[variable]]    <-model_variable_versus_n
-      
-    # Calculate predictions
-    rf_variable_versus_prediction    <-predict(model_variable_versus_n , t(xkData))
-    
-    # Add results of the variable
-    df_predicted_results<-rbind(df_predicted_results,data.frame(Time=1:13,value=rf_variable_versus_prediction,variable=variable))
-    #############################################################################################
-    # Compute the most basic. Correlation betweenn predictions and measured (testing set).
-    # Add accuracy statistics and confusion matrix. 
-    df_results_n<-rbind(df_results_n,data.frame(Variable=variable,Observed=xkData[variable,],Predicted=rf_variable_versus_prediction,Method="rf"))
-    #############################################################################################
+    trainned_rf_models[[variable]]    <-model_variable_versus_n    
 }
-# Rownmaes
-rownames(df_predictions)<-df_predictions$variable
+
 
