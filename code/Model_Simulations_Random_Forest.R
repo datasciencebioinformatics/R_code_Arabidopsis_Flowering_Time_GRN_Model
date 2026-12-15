@@ -57,7 +57,7 @@ melt_df_results<-melt_df_results[,c(1,2,3,5)]
 melt_df_results$var <- factor(melt_df_results$var, levels = c("AP1","AGL24",  "FD", "FLC", "FT", "LFY", "SOC1", "SVP"))
 
 # Save plots
-p<-ggplot(melt_df_results, aes(time, value, group = type, color=type, linetype =type)) + geom_line() + facet_wrap(~var, scale="free",ncol=3) + theme_bw() + xlab("Time-point")+ylab("expression (nM)") + scale_x_continuous( breaks = 1:13) + scale_colour_manual(values = c("black", "red"))
+p<-ggplot(melt_df_results, aes(time, value, group = type, color=type, linetype =type)) + geom_line() + facet_wrap(~var, scale="free",ncol=3) + theme_bw() + xlab("Time-point")+ylab("expression (nM)") + scale_x_continuous( breaks = 1:13) + scale_colour_manual(values = c("black", "blue"))
 
 # Save plot
 png(filename=paste(output_dir,paste("Flowering_Time_Simulations.png",sep=""),sep=""), width = 20, height = 20, res=600, units = "cm")  
