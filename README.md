@@ -31,12 +31,17 @@ source(paste(project_folder,"/code/Load_Flowering_Time_Data.R",sep=""))
 ## 2- Surrogate Modelling with Random Forest
 source(paste(project_folder,"/code/Surrogate_Modelling_with_Random_Forest.R",sep=""))
 
+There is no replication for evaluating the surrogate models; furthermore it is quite straightforward to test various machine learning methods in addition to random forests. The results, however, illustrate that the surrogate model is used to picture a specific state of the gene regulatory network. The example below demonstrates the state of the gene regulatory network when a simulated time series for AP1 decline is provided as input to the trained models.
+
+
 ![description](images/Flowering_Time_Surrogate_Models.png)
 
 ## 2- Model Simulations
 source(paste(project_folder,"/code/Model_Simulations_Random_Forest.R",sep=""))
 
 ![description](images/Flowering_Time_Simulation_Results.png)
+
+In spite there are nno replicate, the results induce us to want to see a repressive relationship betweem FT and AP1.
 
 
 
