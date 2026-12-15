@@ -40,11 +40,3 @@ source(paste(project_folder,"/code/Model_Simulations_Random_Forest.R",sep=""))
 
 
 
-###########################################################################################
-## Predictions
-### 4- Make preditions for FT 
-### 5- Make preditions for LFY 
-### 6- Make preditions for SPC1
-
-
-
