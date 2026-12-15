@@ -1,4 +1,5 @@
 # R code for the Model Simulation of the Arabidopsis Flowering Time Gene Regulatory Network
+Source paper:
 _A Quantitative and Dynamic Model of the Arabidopsis Flowering Time Gene Regulatory Network_
 _Felipe Leal Valentim,Simon van Mourik,David Posé,Min C. Kim,Markus Schmid,Roeland C. H. J. van Ham,Marco Busscher,Gabino F. Sanchez-Perez,Jaap Molenaar,Gerco C. Angenent,Richard G. H. Immink,Aalt D. J. van Dijk _
 _Published: February 26, 2015_
