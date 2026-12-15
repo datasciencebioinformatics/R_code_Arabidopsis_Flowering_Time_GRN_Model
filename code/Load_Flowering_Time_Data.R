@@ -17,3 +17,9 @@ rownames(xkData)<-c("AGL24", "SOC1", "LFY", "AP1", "SVP", "FLC", "FT","FD" )
 # Rename cols
 colnames(xkData)<-1:13
 
+
+p <- ggplot(xkData, aes(displ, cty)) + geom_point()
+
+# Use vars() to supply variables from the dataset:
+p + facet_grid(rows = vars(drv))
+
