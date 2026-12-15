@@ -10,7 +10,6 @@ There must be noted that theres is no replicate in the data, instead only the me
 ![description](images/Flowring_Time_Simulations.png)
 
 
-
 ###########################################################################################
 ## 0- Pre-Processing
 #### 0.1) Folder configuration
@@ -34,8 +33,10 @@ source(paste(project_folder,"/code/Surrogate_Modelling_with_Random_Forest.R",sep
 
 ![description](images/Flowering_Time_Surrogate_Models.png)
 
+## 2- Model Simulations
+source(paste(project_folder,"/code/Model_Simulations_Random_Forest.R",sep=""))
 
-## 3- Fit ODE Flwoering Time model
+
 
 
 ###########################################################################################
