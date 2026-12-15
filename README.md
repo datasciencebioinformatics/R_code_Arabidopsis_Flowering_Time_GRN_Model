@@ -6,9 +6,9 @@ _Published: February 26, 2015_
 _https://doi.org/10.1371/journal.pone.0116973_
 
 ## 0- Load R packages
-## 1- Load the data
-## 2- Load the equuations
-## 3- Fit the model
+## 1- Load Flowering Time data
+## 2- Load Ordinary differential equation (ODE)
+## 3- Fit ODE Flwoering Time model
 ## 4- Make preditions for FT 
 ## 5- Make preditions for LFY 
 ## 6- Make preditions for SPC1
