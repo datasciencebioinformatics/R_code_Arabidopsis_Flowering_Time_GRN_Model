@@ -6,7 +6,7 @@ operation_system<-"windows"
 if (operation_system=="windows" )
 {
   #### b) Or in Windows
-  project_folder="C:/Users/felipe/OneDrive/Documentos/GitHub/R_code_Arabidopsis_Flowering_Time_GRN_Model/"
+  project_folder="C:/Users/Felipe/Documents/GitHub/R_code_Arabidopsis_Flowering_Time_GRN_Model/"
 } else # if on linux
 {
   #### a) If in Linux 
