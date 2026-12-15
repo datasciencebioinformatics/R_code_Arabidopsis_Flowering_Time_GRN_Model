@@ -32,7 +32,7 @@ source(paste(project_folder,"/code/Load_Flowering_Time_Data.R",sep=""))
 ## 2- Surrogate Modelling with Random Forest
 source(paste(project_folder,"/code/Surrogate_Modelling_with_Random_Forest.R",sep=""))
 
-![description](images/Flowring_Time_Simulations.png)
+![description](images/Flowering_Time_Surrogate_Models.png)
 
 
 ## 3- Fit ODE Flwoering Time model
