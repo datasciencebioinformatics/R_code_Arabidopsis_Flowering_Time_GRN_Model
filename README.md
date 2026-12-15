@@ -34,13 +34,12 @@ There must be noted that no replicate of the data was considered, instead only t
 ## 2- Surrogate Modelling with Random Forest
 source(paste(project_folder,"/code/Surrogate_Modelling_with_Random_Forest.R",sep=""))
 
-It is quite straightforward to test various machine learning methods in addition to random forests. The results, furthermore, illustrate that the surrogate model is used to picture a specific state of the gene regulatory network. The example below demonstrates the state of the gene regulatory network when a simulated decline of AP1 is provided as input to the trained models.
-
-
 ![description](images/Flowering_Time_Surrogate_Models.png)
 
 ## 2- Model Simulations
 source(paste(project_folder,"/code/Model_Simulations_Random_Forest.R",sep=""))
+
+It is quite straightforward to test various machine learning methods in addition to random forests. The results, furthermore, illustrate that the surrogate model is used to picture a specific state of the gene regulatory network. The example below demonstrates the state of the gene regulatory network when a simulated decline of AP1 is provided as input to the trained models.
 
 ![description](images/Flowering_Time_Simulation_Results.png)
 
