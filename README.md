@@ -9,6 +9,8 @@ There must be noted that theres is no replicate in the data, instead only the me
 
 ![description](images/Flowring_Time_Simulations.png)
 
+The plots showing the expression data of each the genes versus AP1 is shown below.
+
 ###########################################################################################
 ## 0- Pre-Processing
 #### 0.1) Folder configuration
