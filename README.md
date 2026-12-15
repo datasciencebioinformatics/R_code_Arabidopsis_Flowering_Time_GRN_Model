@@ -7,10 +7,10 @@ _https://doi.org/10.1371/journal.pone.0116973_
 ###########################################################################################
 ## 0- Pre-Processing
 #### 0.1) Folder configuration
-source("C:/Users/felipe/Documentos/GitHub/R_code_Arabidopsis_Flowering_Time_GRN_Model/config/Project_Configuration.txt")
+source("C:/Users/Felipe/Documents/GitHub/R_code_Arabidopsis_Flowering_Time_GRN_Model/code/pre_configuration/Project_Configuration.txt")
 
 #### 0.2) Load R packages
-source(paste(project_folder,"/code/pre_configuration/Load_All_R_Packages.R",sep=""))
+source(paste(project_folder,"/code/pre_configuration/Load_R_packages.R",sep=""))
 
 #### 0.3) Set fixed random seed 
 set.seed(06042026)
