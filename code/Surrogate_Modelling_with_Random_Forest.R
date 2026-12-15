@@ -11,11 +11,11 @@
 # FD ~ AP1 
 
 
+# Start a data.frame with the name of the variable, the time, the value of AP1, the value of the variable, and the precitions for the variable
+df_results<-data.frame(var=c(), time=c(), AP1_expr=c(),var_expr_data=c(),var_expr_pred=c() )
+
 # List to store the models
 trainned_rf_models    <-list()
-
-# Df to save prediction accuracy
-df_predictions<-data.frame(variable=c(),RMSE=c(),Rsquared=c(),MAE=c(),correlation=c())
 
 # For each variable 
 for (variable in c("AGL24", "SOC1", "LFY", "SVP", "FLC", "FT", "FD"))
@@ -28,6 +28,13 @@ for (variable in c("AGL24", "SOC1", "LFY", "SVP", "FLC", "FT", "FD"))
 
     # Store the trained model
     trainned_rf_models[[variable]]    <-model_variable_versus_n    
+
+    # Predict the value of each variable from AP1
+    rf_variable_versus_prediction    <-predict(model_variable_versus_n , t(xkData))
+
+    # Add results to table
+    df_results<-rbind(df_results, data.frame(var=variable,time=1:length(rf_variable_versus_prediction),AP1_expr=xkData["AP1",],var_expr_data=xkData[variable,],var_expr_pred=rf_variable_versus_prediction))
+    
 }
 
 
