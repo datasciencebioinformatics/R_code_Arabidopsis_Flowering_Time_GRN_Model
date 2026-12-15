@@ -12,31 +12,43 @@
 
 
 # Start a data.frame with the name of the variable, the time, the value of AP1, the value of the variable, and the precitions for the variable
-df_results<-data.frame(var=c(), time=c(), up_expr=c(),down_expr=c() )
+df_results<-data.frame(var=c(), time=c(), AP1_expr=c(),var_expr_data=c(),var_expr_pred=c() )
+
+# List to store the models
+trainned_rf_models    <-list()
 
 
 # For each variable 
 for (variable in c("AGL24", "SOC1", "LFY", "SVP", "FLC", "FT", "FD"))
 {
+    # Set formula for predicting the variable in function of Q
+    Formula_variable_versus_n<-as.formula(paste(variable," ~ AP1",sep=""))
+
+    # Set random forest morel
+    model_variable_versus_n       <- train(Formula_variable_versus_n, data = t(xkData), method = "rf" )               # rf
+
     # Store the trained model
-    model_variable_versus_n<-trainned_rf_models[[variable]]  
+    trainned_rf_models[[variable]]    <-model_variable_versus_n    
+    
 
     # Predict the value of each variable from AP1
-    rf_variable_versus_prediction_down    <-predict(model_variable_versus_n , data.frame(AP1=xkData["AP1",]*0))
-    rf_variable_versus_prediction_up     <-predict(model_variable_versus_n , data.frame(AP1=rep(max(xkData["AP1",]),13)))
-
+    rf_variable_versus_prediction    <-predict(model_variable_versus_n , t(xkData))
+    
     # Add results to table
-    df_results<-rbind(df_results, data.frame(var=variable,time=1:length(rf_variable_versus_prediction),up_expr=rf_variable_versus_prediction_up,down_expr=rf_variable_versus_prediction_down))    
+    df_results<-rbind(df_results, data.frame(var=variable,time=1:length(rf_variable_versus_prediction),AP1_expr=xkData["AP1",],var_expr_data=xkData[variable,],var_expr_pred=rf_variable_versus_prediction))  
 }
 # Add AP1
-df_results<-rbind(df_results,data.frame(var="AP1", time=1:13, up_expr=rep(max(xkData["AP1",]),13),down_expr=xkData["AP1",]*0))
+df_results<-rbind(df_results,data.frame(var="AP1", time=1:13, AP1_expr=NA,var_expr_data=xkData["AP1",],var_expr_pred=NA ))
 
 # Rename collumns
-colnames(df_results)[3]<-"up-regulation"
-colnames(df_results)[4]<-"down-regulation"
+colnames(df_results)[4]<-"data"
+colnames(df_results)[5]<-"simulated"
 
 # Melt the data
 melt_df_results<-melt(df_results,id.vars=c("var", "time"))
+
+# Remove data with variable=AP1_expr
+melt_df_results<-na.omit(melt_df_results[melt_df_results$variable!="AP1_expr",])
 
 # Re-order factors
 melt_df_results$var <- factor(melt_df_results$var, levels = c("AP1","AGL24",  "FD", "FLC", "FT", "LFY", "SOC1", "SVP"))
