@@ -14,6 +14,8 @@ xkData<-rbind(x1Data,x2Data,x3Data,x4Data,x5Data,x6Data,x7Data,x8Data)
 # Rename rows
 rownames(xkData)<-c("AGL24", "SOC1", "LFY", "AP1", "SVP", "FLC", "FT","FD" )
 
+xkData<-xkData[c("AP1","AGL24","FD","FLC","FT","LFY","SOC1","SVP"),]
+
 # Rename cols
 colnames(xkData)<-1:13
 
