@@ -25,7 +25,7 @@ for (variable in c("AGL24", "SOC1", "LFY", "SVP", "FLC", "FT", "FD"))
     Formula_variable_versus_n<-as.formula(paste(variable," ~ AP1",sep=""))
 
     # Set random forest morel
-    model_variable_versus_n       <- train(Formula_variable_versus_n, data = t(xkData), method = "lm" )               # rf
+    model_variable_versus_n       <- train(Formula_variable_versus_n, data = t(xkData), method = "rf" )               # rf
 
     # Store the trained model
     trainned_rf_models[[variable]]    <-model_variable_versus_n        
