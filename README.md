@@ -9,7 +9,7 @@ There must be noted that theres is no replicate in the data, instead only the me
 
 ![description](images/Flowring_Time_Simulations.png)
 
-The plots showing the expression data of each the genes versus AP1 is shown below.
+
 
 ###########################################################################################
 ## 0- Pre-Processing
@@ -31,6 +31,8 @@ source(paste(project_folder,"/code/Load_Flowering_Time_Data.R",sep=""))
 
 ## 2- Surrogate Modelling with Random Forest
 source(paste(project_folder,"/code/Surrogate_Modelling_with_Random_Forest.R",sep=""))
+
+![description](images/Flowring_Time_Simulations.png)
 
 
 ## 3- Fit ODE Flwoering Time model
