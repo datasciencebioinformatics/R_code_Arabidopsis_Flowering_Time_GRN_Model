@@ -18,10 +18,10 @@ rownames(xkData)<-c("AGL24", "SOC1", "LFY", "AP1", "SVP", "FLC", "FT","FD" )
 colnames(xkData)<-1:13
 
 # Save plots
-p<-ggplot(melt(xkData), aes(Var2, value)) + geom_point() + facet_wrap(~Var1, scale="free",ncol=2) + theme_bw() + xlab("Time-point")+ylab("expression (nM)") + scale_x_continuous( breaks = 1:13)
+p<-ggplot(melt(xkData), aes(Var2, value)) + geom_point() + facet_wrap(~Var1, scale="free",ncol=3) + theme_bw() + xlab("Time-point")+ylab("expression (nM)") + scale_x_continuous( breaks = 1:13)
 
 # Save plot
-png(filename=paste(output_dir,paste("Flowering_Time_Data.png",sep=""),sep=""), width = 10, height = 20, res=600, units = "cm")  
+png(filename=paste(output_dir,paste("Flowering_Time_Data.png",sep=""),sep=""), width = 20, height = 20, res=600, units = "cm")  
   # Plot the OOB errors
   p
 dev.off()
