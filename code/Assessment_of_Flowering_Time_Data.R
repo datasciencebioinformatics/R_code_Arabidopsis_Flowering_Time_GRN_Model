@@ -1,6 +1,3 @@
-# Legends
-legends<-c("A","B","C","D","E","F","G","H","I")
-
 # Increment
 increment<-0
 
@@ -59,10 +56,10 @@ for (var in rownames(xkData))
     print(main_title)
 
     # Start output files
-    cat(main_title,file=paste(output_dir,paste("Auto_Arima_Results.txt",sep=""),sep=""),append=FALSE)
+    cat(main_title,file=paste(output_dir,paste("Auto_Arima_Results.txt",sep=""),sep=""),append=TRUE)
 
     # Add plot for forecast    
-    p5<- autoplot(forecast_result_sub, xlab = "time", ylab = var, main = var)+ theme_bw() + ggtitle(paste(paste(legends[increment],") ",sep=""),paste(var,sep=" "),sep=""))+ geom_point(data=df_data, aes(x=Time, y=values)) + theme(legend.position='bottom') + ylab(var)
+    p5<- autoplot(forecast_result_sub, xlab = "time", ylab = var, main = var)+ theme_bw() + ggtitle(paste(paste("","",sep=""),paste(var,sep=" "),sep=""))+ geom_point(data=df_data, aes(x=Time, y=values)) + theme(legend.position='bottom') + ylab(var)
     
     list_plots[[var]]<-p5
     ##########################################################################################
