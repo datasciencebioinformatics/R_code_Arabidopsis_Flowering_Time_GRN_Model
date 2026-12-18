@@ -17,7 +17,7 @@ source(paste(project_folder,"/code/pre_configuration/Version_Control.R",sep=""))
 ## 1- Load Flowering Time data
 source(paste(project_folder,"/code/Load_Flowering_Time_Data.R",sep=""))
 
-## 2- Load Flowering Time data
+## 2- Assessment of the Flowering Time data
 source(paste(project_folder,"/code/Assessment_of_Flowering_Time_Data.R",sep=""))
 ###########################################################################################
 ## 3- Surrogate Modelling with Random Forest
