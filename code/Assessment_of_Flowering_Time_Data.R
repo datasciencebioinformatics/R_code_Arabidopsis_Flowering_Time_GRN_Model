@@ -5,7 +5,8 @@ increment<-0
 list_plots<-list()
 
 # Start output files
-cat("Stationarity and white noise test",file=paste(output_dir,paste("Auto_Arima_Results.txt",sep=""),sep=""),append=FALSE)
+cat("Augmented Dickey-Fuller (ADF)",file=paste(output_dir,paste("Auto_Arima_Results.txt",sep=""),sep=""),append=FALSE)
+cat(file=paste(output_dir,paste("Auto_Arima_Results.txt",sep=""),sep=""),"\n",append=TRUE)
 
 
 #  For each gene
@@ -21,9 +22,6 @@ for (var in rownames(xkData))
     # It is altready on a data.frame format
     # Check what frequency means in the ts means
     time_series_data_ts <- ts(time_series)
-
-    # Print stationarity  test
-    print(adf.test(time_series))
 
     #########################################################################################
     # turns best ARIMA model according to either AIC, AICc or BIC value.
@@ -49,17 +47,9 @@ for (var in rownames(xkData))
     # Perform Ljung-Box test
     box.test<-Box.test(residuals, lag = 1, type = "Ljung-Box")
 
-    # Concatenate title    
-    title=paste("Ljung-Box ",paste("X-squared =",round(box.test$statistic,3)), paste("df = ",box.test$parameter), paste("df = ",box.test$parameter), paste("p-value = ",round(box.test$p.value,3)),sep=", ")  
-
-    # Print main title
-    main_title<-paste("Residuals",title, var,sep= " ")
-
-    # Print values
-    print(main_title)
-
     # Start output files
-    cat(main_title,file=paste(output_dir,paste("Auto_Arima_Results.txt",sep=""),sep=""),append=TRUE)
+    cat(paste(var," : " ,"Dickey-Fuller=",round(adf.test(time_series)$statistic,3)," , ","p.pvalue=",round(adf.test(time_series)$p.value,3),sep=""),file=paste(output_dir,paste("Auto_Arima_Results.txt",sep=""),sep=""),append=TRUE)
+    cat(file=paste(output_dir,paste("Auto_Arima_Results.txt",sep=""),sep=""),"\n",append=TRUE)
 
     # Add plot for forecast    
     p5<- autoplot(forecast_result_sub, xlab = "time", ylab = var, main = var)+ theme_bw() + ggtitle(paste(paste("","",sep=""),paste(var,sep=" "),sep=""))+ geom_point(data=df_data, aes(x=Time, y=values)) + theme(legend.position='bottom') + ylab(var)
