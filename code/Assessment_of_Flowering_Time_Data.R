@@ -22,6 +22,9 @@ for (var in rownames(xkData))
     # Check what frequency means in the ts means
     time_series_data_ts <- ts(time_series)
 
+    # Print stationarity  test
+    print(adf.test(time_series))
+
     #########################################################################################
     # turns best ARIMA model according to either AIC, AICc or BIC value.
     arima_model_sub <- forecast::auto.arima(time_series_data_ts)
