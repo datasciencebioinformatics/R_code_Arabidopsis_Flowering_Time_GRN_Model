@@ -77,7 +77,7 @@ list_plots<-list()
 for (input_var in input_vars)
 {       
     # Crete plot 
-    p1<-ggplot(data = data.frame(input=xkData[input_var,],output=xkData[output_var,]), mapping = aes(x = input, y = output)) +   geom_point(shape = 21, fill = "#0f993d", color = "white", size = 3) +  sm_statCorr(fit.params = list(color = "white", linetype = "dashed" )) + xlab(input_var) + ylab(output_var)
+    p1<-ggplot(data = data.frame(input=xkData[input_var,],output=xkData[output_var,]), mapping = aes(x = input, y = output)) +   geom_point(shape = 21, fill = "black", color = "white", size = 3) +  sm_statCorr(fit.params = list(color = "white", linetype = "dashed" )) + xlab(input_var) + ylab(output_var)
 
     # Star list of plots
     list_plots[[input_var]]<-p1
