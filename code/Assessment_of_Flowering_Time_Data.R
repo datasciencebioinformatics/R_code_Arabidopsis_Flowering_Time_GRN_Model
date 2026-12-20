@@ -63,3 +63,34 @@ png(filename=paste(output_dir,paste("Flowering_Time_Arima_Simulations.png",sep="
     # Plot the forecast
     ggarrange(list_plots[[1]],list_plots[[2]],list_plots[[3]],list_plots[[4]],list_plots[[5]],list_plots[[6]],list_plots[[7]],list_plots[[8]], ncol=3, nrow=3, common.legend = TRUE, legend="bottom")
 dev.off()
+
+#########################################################################################
+# Set output and input variable name
+output_var  <-"AP1"
+input_vars  <-rownames(xkData)[rownames(xkData)!=output_var]
+
+# Start list of plots
+list_plots<-list()
+
+
+# For each input variable
+for (input_var in input_vars)
+{       
+    # Crete plot 
+    p1<-ggplot(data = data.frame(input=xkData[input_var,],output=xkData[output_var,]), mapping = aes(x = input, y = output)) +   geom_point(shape = 21, fill = "#0f993d", color = "white", size = 3) +  sm_statCorr(fit.params = list(color = "white", linetype = "dashed" )) + xlab(input_var) + ylab(output_var)
+
+    # Star list of plots
+    list_plots[[input_var]]<-p1
+}
+
+# bwplot               
+png(filename=paste(output_dir,paste("Flowering_Time_Correlation.png",sep=""),sep=""), width = 20, height = 20, res=600, units = "cm")
+    # Plot the forecast
+    ggarrange(list_plots[[1]],list_plots[[2]],list_plots[[3]],list_plots[[4]],list_plots[[5]],list_plots[[6]],list_plots[[7]], ncol=3, nrow=3, common.legend = TRUE, legend="bottom")
+dev.off()
+
+
+
+
+
+
