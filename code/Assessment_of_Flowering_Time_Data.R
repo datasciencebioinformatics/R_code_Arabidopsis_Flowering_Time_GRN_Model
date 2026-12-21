@@ -92,7 +92,7 @@ dev.off()
 #########################################################################################
 # Classical decomposition with moving averages
 # bwplot               
-png(filename=paste(output_dir,paste("FT_Trend.png",sep=""),sep=""), width = 20, height = 20, res=600, units = "cm")
+png(filename=paste(output_dir,paste("FT_Trend.png",sep=""),sep=""), width = 10, height = 10, res=600, units = "cm")
     # Plot the forecast
     ggplot(data.frame(Time=1:13,FT=xkData["FT",]), aes(x = Time, y = FT)) +   geom_point() +  geom_smooth(method = "lm", se = FALSE, color="blue") + geom_smooth(method = "loess", se = FALSE, color = "red") + theme_bw()
 dev.off()
