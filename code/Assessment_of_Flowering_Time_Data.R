@@ -89,6 +89,17 @@ png(filename=paste(output_dir,paste("Flowering_Time_Correlation.png",sep=""),sep
     ggarrange(list_plots[[1]],list_plots[[2]],list_plots[[3]],list_plots[[4]],list_plots[[5]],list_plots[[6]],list_plots[[7]], ncol=3, nrow=3, common.legend = TRUE, legend="bottom")
 dev.off()
 
+#########################################################################################
+# Classical decomposition with moving averages
+# bwplot               
+png(filename=paste(output_dir,paste("FT_Trend.png",sep=""),sep=""), width = 20, height = 20, res=600, units = "cm")
+    # Plot the forecast
+    ggplot(data.frame(Time=1:13,FT=xkData["FT",]), aes(x = Time, y = FT)) +   geom_point() +  geom_smooth(method = "lm", se = FALSE, color="blue") + geom_smooth(method = "loess", se = FALSE, color = "red") + theme_bw()
+dev.off()
+
+
+
+
 
 
 
