@@ -30,7 +30,7 @@ for (variable in c("AGL24", "SOC1", "LFY", "SVP", "FLC", "FT", "FD"))
     model_variable_versus_n       <- train(Formula_variable_versus_n, data = t(xkData), method = "rf" )               # rf
 
     # Add results to table
-    df_predictions<-rbind(df_predictions, data.frame(variable=variable, mtry=round(model_variable_versus_n$results[1],3), RMSE=round(model_variable_versus_n$results[2],3), Rsquared=round(model_variable_versus_n$results[3],3), MAE=round(model_variable_versus_n$results[4],3), RMSESD=round(model_variable_versus_n$results[5],3), RsquaredSD=round(model_variable_versus_n$results[6],3), MAESD=round(model_variable_versus_n$results[7],3)))
+    df_predictions<-rbind(df_predictions, data.frame(variable=variable, mtry=round(model_variable_versus_n$results["mtry"],3), RMSE=round(model_variable_versus_n$results["RMSE"],3), Rsquared=round(model_variable_versus_n$results["Rsquared"],3), MAE=round(model_variable_versus_n$results["MAE"],3), RMSESD=round(model_variable_versus_n$results["RMSESD"],3), RsquaredSD=round(model_variable_versus_n$results["RsquaredSD"],3), MAESD=round(model_variable_versus_n$results["MAESD"],3)))
 
     # Store the trained model
     trainned_rf_models[[variable]]    <-model_variable_versus_n        
