@@ -66,5 +66,8 @@ png(filename=paste(output_dir,paste("Flowering_Time_Surrogate_Models.png",sep=""
   p
 dev.off()
 
+# Save table to file
+write.xlsx(df_predictions, paste(output_dir,paste("Flowering_Time_RF_predictions.xlsx",sep=""),sep=""))
+
 
 
